@@ -20,6 +20,7 @@ from app.services.retention import RetentionService
 from app.services.audit import AuditService
 from app.services.notice import NoticeService
 from app.services.handover import HandoverService
+from app.services.release import ReleaseService
 
 SERVICES: dict[str, BaseModuleService] = {
     "endpoint": EndpointService(),
@@ -40,6 +41,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "audit": AuditService(),
     "notice": NoticeService(),
     "handover": HandoverService(),
+    "release": ReleaseService(),
 }
 
 

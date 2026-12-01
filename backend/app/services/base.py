@@ -15,6 +15,7 @@ class BaseModuleService:
     ACTION_RULES: dict[str, str] = {}
     NEGATIVE_ACTIONS: list[str] = []
     ACTION_HOLD = None
+    ACTION_SETTLE = None
 
     def list_entries(
         self,

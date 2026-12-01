@@ -581,6 +581,38 @@ class HandoverInput(Intake):
     )
 
 
+class ReleaseInput(Intake):
+    '隔离放行单由投递受理核销；入队失败可凭同一张单续办，原拒绝说明保留。'
+    field_1: str = Field(
+        alias='隔离编号',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='报文编号',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='拒绝原因',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='放行正文',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='放行人',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='附注',
+        default=None,
+    )
+
+
 PAYLOADS = {
     'endpoint': EndpointInput,
     'route': RouteInput,
@@ -600,4 +632,5 @@ PAYLOADS = {
     'audit': AuditInput,
     'notice': NoticeInput,
     'handover': HandoverInput,
+    'release': ReleaseInput,
 }
